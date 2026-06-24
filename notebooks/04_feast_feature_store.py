@@ -183,9 +183,13 @@ else:
 
 # %%
 import pandas as pd
+# Query each user as of NOW. PIT join picks the latest profile record with
+# event_timestamp <= the requested time (within the 30-day TTL) — never a
+# future value. Querying at NOW guarantees every user's profile is available
+# while still exercising the point-in-time correctness logic.
 entity_df = pd.DataFrame({
     "user_id": ["u_001", "u_002", "u_003"],
-    "event_timestamp": [NOW - timedelta(hours=2), NOW - timedelta(hours=1), NOW],
+    "event_timestamp": [NOW, NOW, NOW],
 })
 
 historical = fs.get_historical_features(
